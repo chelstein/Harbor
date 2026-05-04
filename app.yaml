@@ -1,0 +1,26 @@
+name: harbor-federal-data-broker
+region: sfo
+services:
+  - name: harbor
+    http_port: 8080
+    source_dir: /
+    dockerfile_path: Dockerfile
+    instance_count: 1
+    instance_size_slug: apps-s-1vcpu-1gb
+    github:
+      repo: chelstein/harbor
+      branch: main
+      deploy_on_push: true
+    envs:
+      - key: NODE_ENV
+        value: production
+        scope: RUN_TIME
+      - key: PORT
+        value: "8080"
+        scope: RUN_TIME
+      - key: CACHE_TTL_SECONDS
+        value: "300"
+        scope: RUN_TIME
+      - key: USER_AGENT
+        value: HarborFederalDataBroker/0.1
+        scope: RUN_TIME
